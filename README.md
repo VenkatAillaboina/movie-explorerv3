@@ -1,36 +1,103 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Movie Explorer
+
+Movie Explorer is a web application that allows users to search for movies and view detailed information about them. It's built with modern web technologies, providing a fast and responsive user experience.
+
+## Features
+
+* **Search for movies**: Users can search for movies by title.
+* **View movie details**: See detailed information for a specific movie, including the plot, actors, ratings, and more.
+* **Responsive design**: The application is designed to work well on various devices, including desktops, tablets, and mobile phones.
+* **Not Found Page**: A custom 404 page to handle invalid URLs.
+
+## Technologies Used
+
+This project is built using the following technologies:
+
+* **Next.js**: A React framework for building server-side rendered and static web applications.
+* **React**: A JavaScript library for building user interfaces.
+* **TypeScript**: A typed superset of JavaScript that compiles to plain JavaScript.
+* **TanStack Query**: For fetching, caching, and managing server state in the application.
+* **CSS Modules**: For locally scoped CSS.
 
 ## Getting Started
 
-First, run the development server:
+To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+You need to have Node.js and npm installed on your machine.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install npm@latest -g
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Clone the repo**
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+   ```bash
+   git clone https://github.com/your_username/movie-explorerv3.git
+   ```
 
-## Learn More
+2. **Install NPM packages**
 
-To learn more about Next.js, take a look at the following resources:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Get an API key**
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+   You will need to get an API key from [OMDb API](http://www.omdbapi.com/).
 
-## Deploy on Vercel
+4. **Set up environment variables**
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   Create a `.env.local` file in the root of your project and add your API key like this:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+   ```env
+   NEXT_PUBLIC_OMDB_API_KEY=your_api_key
+   ```
+
+5. **Run the development server**
+
+   ```bash
+   npm run dev
+   ```
+
+6. **Open the application**
+
+   Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+
+## Project Structure
+
+```
+movie-explorerv3/
+├── public/
+│   ├── 404.svg
+│   ├── 500.png
+│   └── NoResult.svg
+├── src/
+│   ├── app/
+│   │   ├── movie/
+│   │   │   └── [imdbID]/
+│   │   │       └── page.tsx
+│   │   ├── layout.tsx
+│   │   ├── not-found.tsx
+│   │   ├── page.tsx
+│   │   └── providers.tsx
+│   ├── components/
+│   │   └── MoviesCard.tsx
+│   └── styles/
+│       ├── globals.css
+│       ├── Home.module.css
+│       ├── MovieDetails.module.css
+│       ├── MoviesCard.module.css
+│       └── NotFound.module.css
+├── .gitignore
+├── eslint.config.mjs
+├── next-env.d.ts
+├── next.config.ts
+├── package-lock.json
+├── package.json
+├── README.md
+└── tsconfig.json
+```
